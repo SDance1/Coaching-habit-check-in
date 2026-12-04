@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leadership Journey Check-In</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --ground:#F6F4EF; --surface:#FFFFFF; --surface-2:#FBFAF7; --line:#DDD6C9; --line-soft:#ECE7DD;
+  --ink:#1B2233; --ink-2:#4F5668; --ink-3:#7A8090; --navy:#1F2A44; --accent:#9C7A45; --accent-ink:#6E5226; --tan:#D7C29B;
+  --good:#2F7D55; --good-soft:#E3F1E8; --bad:#B4432F; --bad-soft:#F8E4DF; --focus:#3C6FD1;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--ground:#11151D;--surface:#181D28;--surface-2:#1C2230;--line:#303849;--line-soft:#262D3C;--ink:#ECE8E0;--ink-2:#B4B8C3;--ink-3:#8A90A0;--navy:#27345A;--accent:#CFA96C;--accent-ink:#E6C893;--good:#5DBB8A;--good-soft:#18302A;--bad:#E5806C;--bad-soft:#3A2220;--focus:#7FA6F0}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--display);font-stretch:85%;margin:0;line-height:1.08;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.bar{background:var(--navy);color:#fff;padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.bar small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);font-weight:700}
+.bar b{font-family:var(--display);font-stretch:85%;font-size:20px}
+.wrap{max-width:460px;margin:0 auto;padding:28px 18px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent-ink)}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:22px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+label{font-weight:600}
+input[type=text],input[type=password],select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 13px;font-size:17px}
+input:focus,select:focus{border-color:var(--focus);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:22px;padding:14px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:17px}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:auto;margin:0;padding:8px 14px;font-size:15px}
+.msg{margin-top:14px;font-size:15px;border-radius:8px;padding:10px 12px;background:var(--bad-soft);color:var(--bad)}
+.done{text-align:center}
+.tick{width:72px;height:72px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:40px;margin:6px auto 14px;font-family:var(--display)}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+/* host view */
+.host{max-width:1200px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px}
+.qrcard{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:24px;text-align:center;align-self:start;position:sticky;top:16px}
+.qrbox{background:#fff;border-radius:10px;padding:14px;display:inline-block}
+.qrbox svg{display:block;width:300px;height:300px}
+.url{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:19px;margin-top:12px;word-break:break-all}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:14px 18px;flex:1;min-width:150px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.stat .v{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:38px;line-height:1.1}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
+.tools h2{font-size:22px;margin-right:auto}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line-soft);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+td{padding:9px 12px;border-bottom:1px solid var(--line-soft)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.pill.in{background:var(--good-soft);color:var(--good)}
+.pill.out{background:var(--bad-soft);color:var(--bad)}
+.empty{padding:24px;text-align:center;color:var(--ink-2)}
+@media (max-width:900px){.host{grid-template-columns:minmax(0,1fr)}.qrcard{position:static}.qrbox svg{width:240px;height:240px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+<header class="bar"><small>1915 South · Leadership Journey</small><b id="barTitle">November Call Check-In</b></header>
+
+<!-- check-in -->
+<main class="wrap" id="checkin">
+  <div id="formView">
+    <span class="eyebrow" id="callDate"></span>
+    <h1 style="font-size:36px;margin:6px 0 4px">Check in for today's call</h1>
+    <p class="muted" style="margin:0">Takes 10 seconds. Enter your name and pick your store.</p>
+    <form class="card" id="form" name="checkin" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:18px" novalidate>
+      <input type="hidden" name="form-name" value="checkin">
+      <input type="hidden" name="call" id="callField" value="">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="field" style="margin-top:0"><label for="name">Your full name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="80" placeholder="First and last name"></div>
+      <div class="field"><label for="store">Store location</label><select id="store" name="store"><option value="">Choose your store…</option></select></div>
+      <div id="formMsg" class="msg" hidden></div>
+      <button class="btn" type="submit" id="submit">Check in</button>
+    </form>
+  </div>
+  <div id="doneView" class="card done" hidden>
+    <div class="tick">✓</div>
+    <h1 style="font-size:32px" id="doneTitle">You're checked in</h1>
+    <p class="muted" id="doneSub" style="margin:8px 0 0"></p>
+    <p class="small muted" style="margin:16px 0 0">You can close this page. <a href="#" id="again" style="color:var(--accent-ink)">Check in someone else</a></p>
+  </div>
+</main>
+
+<!-- host -->
+<div id="hostView" hidden>
+  <div class="host">
+    <div class="qrcard">
+      <span class="eyebrow">Scan to check in</span>
+      <h1 style="font-size:30px;margin:6px 0 16px">Point your phone camera here</h1>
+      <div class="qrbox" id="qr" role="img" aria-label="QR code for the check-in page"></div>
+      <div class="url" id="url"></div>
+      <p class="small muted" style="margin:8px 0 0">Or type the address above into any browser.</p>
+    </div>
+    <div class="card" style="align-self:start">
+      <span class="eyebrow">Facilitator view</span>
+      <h2 style="font-size:26px;margin:4px 0 10px">Where check-ins go</h2>
+      <p style="margin:0 0 10px">Every check-in lands in Netlify: open this project, then <b>Forms</b> → <b>checkin</b>. You'll see each leader's name, store, call and time.</p>
+      <p style="margin:0 0 10px">After the call, use <b>Download as CSV</b> on that page to save attendance.</p>
+      <p class="small muted" style="margin:0">Tip: keep this screen shared while leaders join so latecomers can scan.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const CFG = {
+  CALL_ID: "2026-12-04-november",
+  CALL_LABEL: "November Call",
+  CALL_DATE_LABEL: "Friday, December 4, 2026"
+};
+const CALL_ID = CFG.CALL_ID || "2026-12-04-november";
+const ROSTER = [
+["Sandra","Brown","General Manager","Albany"],["Meagan","Severt","General Manager","Mobile"],["Katie","Roberts","General Manager","Spanish Fort"],
+["Kris","Johnson","General Manager","Crestview"],["Jamie","Svenson","General Manager","Fort Walton Beach"],["Stedman","Ellington","General Manager","Macon"],
+["Arthur","Bethancourt","General Manager","Pensacola Outlet"],["Kellie","Arendt","General Manager","Enterprise"],["Khoury","Walters","General Manager","Yulee"],
+["Brenda","Brown","General Manager","Regency Outlet"],["Allie","Epper","General Manager","St. Augustine",["alexandria","alex"]],["Stacy","Patrick","General Manager","Jax Orange Park"],
+["Shawn","Crisp","AGM","Jax Town Center"],["Elijah","Phillips","General Manager","Jax North"],["Brook-Lynn","Sandford","AGM","Jax Town Center"],
+["Joseph","Gordon","AGM","Jax Town Center"],["Gerald","James","AGM","Mobile"],["Chelsea","Young","General Manager","Columbus"],
+["Jada","Chappell","AGM","Columbus"],["Hugh","Holman","AGM","Winston Salem"],["Melanie","Reavis","General Manager","Pensacola"],
+["David","Baker","General Manager","Jax Town Center"],["Jerrod","Echols","General Manager","Warner Robins"],["Aaron","Daniel","General Manager","Valdosta"],
+["Diane","Hayek","AGM","St. Augustine"],["Amanda","Trull","AGM","Greensboro - South 40"],["Ashley","Begnaud","General Manager","Baton Rouge"],
+["Amber","Shuttleworth","AGM","Baton Rouge"],["Thomas","Polk","General Manager","Gonzales"],["Andrea","Lemon","AGM","Harahan"],
+["Scherod","Stewart","AGM","Harvey"],["Tevin","Wilson","General Manager","Harahan"],["Courtney","Smith","General Manager","Houma"],
+["Brittney","Citizen","AGM","Lafayette"],["Ursula","Sonnier","General Manager","Lafayette"],["Corey","Lilley","AGM","Flowood"],
+["Tashyna","Jimerson","General Manager","Opelousas"],["Brian","Kellum","General Manager","Ponchatoula"],["Wyatt","Hunter","General Manager","Hattiesburg"],
+["Rachel","Simon","General Manager","Lake Charles"],["Quincy","Holmes","General Manager","Flowood"],["Guy","Restel","General Manager","Harvey"],
+["Austin","Geer","AGM","Tallahassee"]];
+const STORES = [...new Set(ROSTER.map(r=>r[3]))].sort((a,b)=>a.localeCompare(b)).concat(["Market leader / corporate","Other store"]);
+
+const $ = q => document.querySelector(q);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").toLowerCase().normalize("NFKD").replace(/[^a-z\s-]/g," ").replace(/\s+/g," ").trim();
+const time = iso => new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+if (CFG.CALL_LABEL) { $("#barTitle").textContent = CFG.CALL_LABEL + " Check-In"; }
+$("#callDate").textContent = CFG.CALL_DATE_LABEL || "Leadership Journey call";
+$("#callField").value = CFG.CALL_LABEL + " (" + CFG.CALL_DATE_LABEL + ")";
+
+/* ---------- check-in ---------- */
+const sel = $("#store");
+STORES.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o); });
+const KEY = "lj-checkin-" + CALL_ID;
+function showDone(name, store){
+  $("#formView").hidden = true; $("#doneView").hidden = false;
+  const first = String(name).trim().split(/\s+/)[0];
+  $("#doneTitle").textContent = "You're checked in, " + first + "!";
+  $("#doneSub").textContent = store + " · " + new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+}
+try { const prev = JSON.parse(localStorage.getItem(KEY) || "null"); if (prev && !location.hash.includes("host")) showDone(prev.name, prev.store); } catch(e) {}
+$("#again").addEventListener("click", e => { e.preventDefault(); try{localStorage.removeItem(KEY)}catch(_){} $("#form").reset(); $("#doneView").hidden = true; $("#formView").hidden = false; $("#name").focus(); });
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#name").value.trim().replace(/\s+/g," "), store = sel.value, m = $("#formMsg");
+  m.hidden = true;
+  if (name.split(" ").length < 2) { m.textContent = "Please enter your first and last name."; m.hidden = false; $("#name").focus(); return; }
+  if (!store) { m.textContent = "Please choose your store location."; m.hidden = false; sel.focus(); return; }
+  $("#name").value = name;
+  const b = $("#submit"); b.disabled = true; b.textContent = "Checking in…";
+  let error = null;
+  try {
+    const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData($("#form"))).toString() });
+    if (!res.ok) error = res.status;
+  } catch (err) { error = err; }
+  b.disabled = false; b.textContent = "Check in";
+  if (error) { m.textContent = "That didn't go through. Check your connection and try again."; m.hidden = false; return; }
+  try { localStorage.setItem(KEY, JSON.stringify({ name, store })); } catch(_) {}
+  showDone(name, store);
+});
+
+/* ---------- host ---------- */
+function checkinUrl(){ return location.origin + location.pathname; }
+function drawQR(){
+  const url = checkinUrl();
+  $("#url").textContent = url.replace(/^https?:\/\//,"").replace(/\/$/,"");
+  if (window.qrcode) { const q = qrcode(0,"M"); q.addData(url); q.make(); $("#qr").innerHTML = q.createSvgTag({cellSize:8, margin:0, scalable:true}); }
+  else $("#qr").innerHTML = '<p class="small muted" style="width:260px">QR code couldn\'t load. Share the address below.</p>';
+}
+function route(){
+  const host = location.hash.replace("#","") === "host";
+  $("#checkin").hidden = host; $("#hostView").hidden = !host;
+  if (host) drawQR();
+}
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
