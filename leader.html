@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leadership Journey Attendance</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --ground:#F6F4EF; --surface:#FFFFFF; --surface-2:#FBFAF7; --line:#DDD6C9; --line-soft:#ECE7DD;
+  --ink:#1B2233; --ink-2:#4F5668; --ink-3:#7A8090; --navy:#1F2A44; --accent-ink:#6E5226; --tan:#D7C29B;
+  --good:#2F7D55; --good-soft:#E3F1E8; --bad:#B4432F; --bad-soft:#F8E4DF; --focus:#3C6FD1;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--ground:#11151D;--surface:#181D28;--surface-2:#1C2230;--line:#303849;--line-soft:#262D3C;--ink:#ECE8E0;--ink-2:#B4B8C3;--ink-3:#8A90A0;--navy:#27345A;--accent-ink:#E6C893;--good:#5DBB8A;--good-soft:#18302A;--bad:#E5806C;--bad-soft:#3A2220;--focus:#7FA6F0}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--display);font-stretch:85%;margin:0;line-height:1.08;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.bar{background:var(--navy);color:#fff;padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar div{margin-right:auto}
+.bar small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);font-weight:700}
+.bar b{font-family:var(--display);font-stretch:85%;font-size:20px}
+.out{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#D9DEEA;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:5px 12px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent-ink)}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:22px}
+input[type=password],select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+input:focus,select:focus{border-color:var(--focus);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
+.pin input{font-family:var(--display);font-size:30px;letter-spacing:.5em;text-align:center;padding-left:.5em}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;padding:12px 16px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700}
+.btn.full{display:flex;width:100%;margin-top:16px}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:8px 14px;font-size:15px}
+.msg{margin-top:12px;font-size:15px;border-radius:8px;padding:10px 12px;background:var(--bad-soft);color:var(--bad)}
+.muted{color:var(--ink-2)} .small{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:14px 18px}
+.stat .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.stat .v{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:36px;line-height:1.1}
+.stat.bad .v{color:var(--bad)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 10px}
+.tools h2{font-size:22px;margin-right:auto}
+.tools select{width:auto;padding:8px 12px}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line-soft);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line-soft)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.pill.in{background:var(--good-soft);color:var(--good)}
+.pill.out2{background:var(--bad-soft);color:var(--bad)}
+.empty{padding:24px;text-align:center;color:var(--ink-2)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="bar"><div><small>1915 South · Leadership Journey</small><b>Leader Hub · Call Attendance</b></div><button class="out" type="button" id="lock" hidden>Lock</button></header>
+<main class="wrap">
+  <div id="pinBox" class="card" style="max-width:420px;margin:40px auto 0">
+    <span class="eyebrow">Leader hub</span>
+    <h1 style="font-size:30px;margin:6px 0 6px">Enter the PIN</h1>
+    <p class="muted" style="margin:0">See who checked in to each Leadership Journey call.</p>
+    <form id="pinForm" class="pin"><input type="password" id="pin" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN" style="margin-top:16px"><div id="pinMsg" class="msg" hidden></div><button class="btn full" type="submit" id="pinBtn">Open</button></form>
+  </div>
+
+  <div id="board" hidden>
+    <div style="display:flex;align-items:end;gap:12px;flex-wrap:wrap">
+      <div style="margin-right:auto"><span class="eyebrow">Attendance</span><h1 style="font-size:34px;margin-top:4px" id="callTitle">All calls</h1></div>
+      <label class="small muted" for="callSel">Call</label>
+      <select id="callSel" style="width:auto"></select>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Roster checked in</div><div class="v num" id="sIn">0</div></div>
+      <div class="stat bad"><div class="k">Missing</div><div class="v num" id="sOut">0</div></div>
+      <div class="stat"><div class="k">Not on roster</div><div class="v num" id="sExtra">0</div></div>
+      <div class="stat"><div class="k">Total check-ins</div><div class="v num" id="sAll">0</div></div>
+    </div>
+    <div class="tools"><h2>Salaried leader roster</h2><span class="small muted" id="updated"></span><button class="btn ghost" type="button" id="refresh">Refresh</button><button class="btn ghost" type="button" id="csv">Export CSV</button></div>
+    <div class="scroll"><table><thead><tr><th>Leader</th><th>Position</th><th>Store</th><th>Status</th><th>Checked in</th></tr></thead><tbody id="rosterRows"></tbody></table></div>
+    <div class="tools"><h2>Checked in, not on the roster</h2></div>
+    <div class="scroll"><table><thead><tr><th>Name entered</th><th>Store</th><th>Checked in</th></tr></thead><tbody id="extraRows"></tbody></table></div>
+  </div>
+</main>
+
+<script>
+const ROSTER = [
+["Sandra","Brown","General Manager","Albany"],["Meagan","Severt","General Manager","Mobile"],["Katie","Roberts","General Manager","Spanish Fort"],
+["Kris","Johnson","General Manager","Crestview"],["Jamie","Svenson","General Manager","Fort Walton Beach"],["Stedman","Ellington","General Manager","Macon"],
+["Arthur","Bethancourt","General Manager","Pensacola Outlet"],["Kellie","Arendt","General Manager","Enterprise"],["Khoury","Walters","General Manager","Yulee"],
+["Brenda","Brown","General Manager","Regency Outlet"],["Allie","Epper","General Manager","St. Augustine",["alexandria","alex"]],["Stacy","Patrick","General Manager","Jax Orange Park"],
+["Shawn","Crisp","AGM","Jax Town Center"],["Elijah","Phillips","General Manager","Jax North"],["Brook-Lynn","Sandford","AGM","Jax Town Center"],
+["Joseph","Gordon","AGM","Jax Town Center"],["Gerald","James","AGM","Mobile"],["Chelsea","Young","General Manager","Columbus"],
+["Jada","Chappell","AGM","Columbus"],["Hugh","Holman","AGM","Winston Salem"],["Melanie","Reavis","General Manager","Pensacola"],
+["David","Baker","General Manager","Jax Town Center"],["Jerrod","Echols","General Manager","Warner Robins"],["Aaron","Daniel","General Manager","Valdosta"],
+["Diane","Hayek","AGM","St. Augustine"],["Amanda","Trull","AGM","Greensboro - South 40"],["Ashley","Begnaud","General Manager","Baton Rouge"],
+["Amber","Shuttleworth","AGM","Baton Rouge"],["Thomas","Polk","General Manager","Gonzales"],["Andrea","Lemon","AGM","Harahan"],
+["Scherod","Stewart","AGM","Harvey"],["Tevin","Wilson","General Manager","Harahan"],["Courtney","Smith","General Manager","Houma"],
+["Brittney","Citizen","AGM","Lafayette"],["Ursula","Sonnier","General Manager","Lafayette"],["Corey","Lilley","AGM","Flowood"],
+["Tashyna","Jimerson","General Manager","Opelousas"],["Brian","Kellum","General Manager","Ponchatoula"],["Wyatt","Hunter","General Manager","Hattiesburg"],
+["Rachel","Simon","General Manager","Lake Charles"],["Quincy","Holmes","General Manager","Flowood"],["Guy","Restel","General Manager","Harvey"],
+["Austin","Geer","AGM","Tallahassee"]];
+
+const $ = q => document.querySelector(q);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").toLowerCase().normalize("NFKD").replace(/[^a-z\s-]/g," ").replace(/\s+/g," ").trim();
+const when = iso => new Date(iso).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+let pin = "", all = [], rows = [], timer = null, chosen = "";
+
+function match(r, list){
+  const f = norm(r[0]), l = norm(r[1]), names = [f].concat(r[4] || []);
+  const firstOk = toks => toks.some(t => names.some(nm => t === nm || (t.length >= 3 && (nm.startsWith(t) || t.startsWith(nm)))));
+  return list.find(x => { const toks = norm(x.name).split(" "); return toks.includes(l) && firstOk(toks); })
+      || list.find(x => { const toks = norm(x.name).split(" "); return toks.includes(l) && x.store === r[3]; })
+      || list.find(x => { const toks = norm(x.name).split(" "); return names.includes(toks[0]) && x.store === r[3]; });
+}
+function calls(){ return [...new Set(all.map(x => x.call || "Unlabeled"))].sort().reverse(); }
+function render(){
+  const cs = calls();
+  if (!chosen || !cs.includes(chosen)) chosen = cs[0] || "";
+  $("#callSel").innerHTML = cs.length ? cs.map(c => `<option ${c===chosen?"selected":""}>${esc(c)}</option>`).join("") : "<option>No check-ins yet</option>";
+  $("#callTitle").textContent = chosen || "No check-ins yet";
+  rows = all.filter(x => (x.call || "Unlabeled") === chosen).sort((a,b) => a.at.localeCompare(b.at));
+  const used = new Set();
+  const lines = ROSTER.map(r => { const m = match(r, rows); if (m) used.add(m); return { r, m }; })
+    .sort((a,b) => (a.m?1:0) - (b.m?1:0) || a.r[3].localeCompare(b.r[3]) || a.r[1].localeCompare(b.r[1]));
+  const extras = rows.filter(x => !used.has(x));
+  const inCount = lines.filter(x => x.m).length;
+  $("#sIn").textContent = inCount + " / " + ROSTER.length;
+  $("#sOut").textContent = ROSTER.length - inCount;
+  $("#sExtra").textContent = extras.length;
+  $("#sAll").textContent = rows.length;
+  $("#rosterRows").innerHTML = lines.map(({r,m}) => `<tr><td><b>${esc(r[0]+" "+r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${m?'<span class="pill in">Here</span>':'<span class="pill out2">Missing</span>'}</td><td class="num">${m?esc(when(m.at)):""}</td></tr>`).join("");
+  $("#extraRows").innerHTML = extras.length ? extras.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.store)}</td><td class="num">${esc(when(x.at))}</td></tr>`).join("") : '<tr><td colspan="3" class="empty">No one else. Market leaders and guests show up here.</td></tr>';
+  $("#updated").textContent = "Updated " + new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit"});
+}
+async function fetchRows(p){
+  try {
+    const r = await fetch("/.netlify/functions/attendance", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: p }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.rows) return { ok: true, rows: d.rows };
+    return { ok: false, why: d.error || ("http_" + r.status) };
+  } catch (e) { return { ok: false, why: "network" }; }
+}
+async function load(){
+  const r = await fetchRows(pin);
+  if (r.ok) { all = r.rows; render(); }
+  else if (r.why === "bad_pin") lockUp("The PIN has changed. Enter the new PIN.");
+  else $("#updated").textContent = "Couldn't refresh. Retrying…";
+}
+function lockUp(msg){
+  pin = ""; clearInterval(timer); try { sessionStorage.removeItem("lj-leader-pin"); } catch(_) {}
+  $("#board").hidden = true; $("#pinBox").hidden = false; $("#lock").hidden = true; $("#pin").value = "";
+  const m = $("#pinMsg"); if (msg) { m.textContent = msg; m.hidden = false; } else m.hidden = true;
+}
+$("#pinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const p = $("#pin").value.trim(), m = $("#pinMsg"), b = $("#pinBtn");
+  m.hidden = true; b.textContent = "Checking…";
+  const r = await fetchRows(p);
+  b.textContent = "Open";
+  if (!r.ok) {
+    m.textContent = r.why === "bad_pin" ? "That PIN isn't right." : r.why === "no_token" ? "The hub isn't connected to Netlify yet: add NETLIFY_API_TOKEN in the project's environment variables, then redeploy." : r.why === "network" ? "Couldn't connect. Check your internet and try again." : "Something went wrong loading attendance (" + r.why + ").";
+    m.hidden = false; return;
+  }
+  pin = p; all = r.rows; try { sessionStorage.setItem("lj-leader-pin", p); } catch(_) {}
+  $("#pinBox").hidden = true; $("#board").hidden = false; $("#lock").hidden = false;
+  render(); clearInterval(timer); timer = setInterval(() => { if (document.visibilityState === "visible") load(); }, 15000);
+});
+$("#callSel").addEventListener("change", e => { chosen = e.target.value; render(); });
+$("#refresh").addEventListener("click", load);
+$("#lock").addEventListener("click", () => lockUp());
+$("#csv").addEventListener("click", () => {
+  const q = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
+  const out = [["Call","Leader","Position","Store","Status","Checked in at"]];
+  const used = new Set();
+  ROSTER.forEach(r => { const m = match(r, rows); if (m) used.add(m); out.push([chosen, r[0]+" "+r[1], r[2], r[3], m?"Here":"Missing", m?new Date(m.at).toLocaleString("en-US"):""]); });
+  rows.filter(x => !used.has(x)).forEach(x => out.push([chosen, x.name, "", x.store, "Here (not on roster)", new Date(x.at).toLocaleString("en-US")]));
+  const blob = new Blob(["﻿" + out.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "leadership-call-attendance.csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+try { const p = sessionStorage.getItem("lj-leader-pin"); if (p) { $("#pin").value = p; $("#pinForm").requestSubmit(); } } catch(_) {}
+</script>
+</body>
+</html>
